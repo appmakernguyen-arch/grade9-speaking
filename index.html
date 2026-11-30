@@ -1,8 +1,9 @@
 <!doctype html>
+<html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>body{margin:0}[hidden]{display:none!important}</style>
-<title>Grade 9 Speaking Review Bank</title>
+<title>Grade 6 &amp; 9 Speaking Review</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -88,19 +89,24 @@ summary:hover{border-color:var(--accent)}
 .extq{margin:0 0 .4rem;font-weight:700}
 .ext .ans p{font-size:1.1rem}
 .topic-unit{font-size:.85rem;color:var(--muted);font-weight:700}
+#p1body,#p2body{display:grid;gap:1rem}
 .pickinfo{background:var(--answer);border:2px solid var(--answer-line);border-radius:12px;padding:.7rem 1rem;font-weight:700}
 @media (max-width:600px){h1{font-size:1.6rem}.qtext{font-size:1.1rem}.q{gap:.6rem}.spacer{display:none}}
 @media (prefers-reduced-motion:reduce){summary::before{transition:none}}
 </style>
 
 <header class="top"><div class="wrap">
-  <div class="eyebrow">Global Success 9 · B1 Level · End-of-Term 1</div>
-  <h1>Grade 9 Speaking Practice &amp; Review Bank</h1>
-  <p class="sub">Unit 5: Our Experiences · Unit 6: Vietnamese Lifestyle: Then and Now</p>
+  <div class="eyebrow" id="eyebrow"></div>
+  <h1 id="title"></h1>
+  <p class="sub" id="units"></p>
 </div></header>
 
 <div class="bar"><div class="wrap">
-  <div class="seg" role="group" aria-label="Show part">
+  <div class="seg grade" role="group" aria-label="Grade">
+    <button id="g-9" data-g="9" aria-pressed="true">Grade 9</button>
+    <button id="g-6" data-g="6" aria-pressed="false">Grade 6</button>
+  </div>
+  <div class="seg part" role="group" aria-label="Show part">
     <button id="f-all" data-f="all" aria-pressed="true">All</button>
     <button id="f-p1" data-f="p1" aria-pressed="false">Part 1</button>
     <button id="f-p2" data-f="p2" aria-pressed="false">Part 2</button>
@@ -120,28 +126,22 @@ summary:hover{border-color:var(--accent)}
   <section class="part" id="p1">
     <div class="part-head">
       <h2>Part 1: Short Response Practice</h2>
-      <p class="note"><b>Exam strategy:</b> In the real test, the examiner asks 4 random questions (2 per unit). Always answer in a COMPLETE SENTENCE (Subject + Verb) with a reason or extra detail.</p>
+      <p class="note" id="p1note"></p>
     </div>
-    <h3 class="unit" style="--c:var(--u5)">Unit 5: Our Experiences</h3>
-    <div class="list" id="list-u5"></div>
-    <h3 class="unit" style="--c:var(--u6)">Unit 6: Then and Now</h3>
-    <div class="list" id="list-u6"></div>
+    <div class="part" id="p1body"></div>
   </section>
 
   <section class="part" id="p2">
     <div class="part-head">
       <h2>Part 2: Extended Monologue &amp; Discussion</h2>
-      <p class="note"><b>Teacher's note:</b> Encourage students to brainstorm with keywords rather than memorising a complete script. Students should speak naturally for 45–90 seconds and answer the extension questions spontaneously.</p>
+      <p class="note" id="p2note"></p>
     </div>
-    <h3 class="unit" style="--c:var(--u5)">Unit 5: Our Experiences</h3>
-    <div class="list" id="list-t5"></div>
-    <h3 class="unit" style="--c:var(--u6)">Unit 6: Vietnamese Lifestyle: Then and Now</h3>
-    <div class="list" id="list-t6"></div>
+    <div class="part" id="p2body"></div>
   </section>
 </div></main>
 
 <script>
-const P1 = [
+const G9P1 = [
  [5,"What is the most memorable experience you have ever had at school?","The most memorable experience I've ever had was going on an overnight camping trip with my class in Grade 8.","Present Perfect + superlative"],
  [5,"Have you ever tried an exciting or challenging activity like snorkelling or public speaking?","Yes, I have tried public speaking in an English contest; it was nerve-racking at first, but it boosted my confidence.","exhilarating, nerve-racking, boost confidence"],
  [5,"Have you ever felt embarrassed or helpless in a situation? What did you do?","Yes, I once forgot my lines during a presentation, so I took a deep breath, checked my cue card, and kept going.","embarrassed, helpless, take a deep breath"],
@@ -163,7 +163,7 @@ const P1 = [
  [6,"How has clothing and fashion in Vietnam changed from the 1980s to the present?","In the 1980s, people wore simple, practical clothes in plain colours, whereas today fashion is trendy, diverse, and influenced by global styles.","trendy, practical, global styles"],
  [6,"Which lifestyle do you prefer: life in the past or modern life today? Why?","I prefer modern life because of better healthcare, education, and convenience, though I still admire the peaceful pace of the past.","healthcare, convenience, peaceful pace"]
 ];
-const P2 = [
+const G9P2 = [
  [5,"Describe a Memorable Experience in Your Life",
   ["What the experience was and when it happened","Who you were with and what happened","How you felt (exhilarating, embarrassing, unforgettable)","What lesson or skill you gained"],
   "One unforgettable experience I have had was _. It happened _ when I was with _. During that time, we _ and I felt _. This experience taught me how to _.",
@@ -207,7 +207,7 @@ const P2 = [
 ];
 
 /* Model talks (45–90 s) and extension answers, one entry per Part 2 topic */
-const TALK = [
+const G9TALK = [
  "One unforgettable experience I have had was our class camping trip to Ba Vi National Park. It happened last spring when I was with my classmates and two teachers. During that time, we set up tents, cooked dinner over a campfire and sang songs under the stars. On the second morning, we got lost on a forest trail for almost an hour, which was a bit scary. However, we worked together, read the map carefully and finally found the way back. I felt exhilarated and proud of our team. This experience taught me how to stay calm and cooperate with others when things go wrong. It is definitely the most memorable trip I have ever had.",
  "I have had a wonderful outdoor experience at Cuc Phuong National Park in Ninh Binh. We had the chance to join an eco-tour with a local guide and explore an ancient forest and a dark cave. We observed many kinds of flora and fauna, such as thousand-year-old trees, colourful butterflies and rescued primates. We also played team games by the river. At first it was a bit challenging because the trails were muddy and the weather was hot, but later it was exhilarating, especially when we reached the top of the hill. I believe eco-tours help students learn about nature in a hands-on way and understand why we must protect the environment.",
  "A challenging moment I will never forget happened when I was in Grade 8 and had to give an English presentation in front of the whole school. At that moment, I felt completely embarrassed and helpless because I forgot my lines and my mind went blank. Everyone was looking at me and I could hear some students laughing. Fortunately, I decided to take a deep breath, look at my cue card and start the sentence again slowly, which helped me overcome it. In the end, I finished the presentation and my teacher praised me for not giving up. Looking back, I realize that making mistakes is normal, and staying calm is more important than being perfect.",
@@ -219,7 +219,7 @@ const TALK = [
  "The way young people spend their free time has shifted from outdoor play to digital screens. In the past, children enjoyed playing folk games like bamboo dancing, tug of war, marbles and kite flying with neighbours, which kept them active and helped them make close friends. Today, most teens prefer playing video games, scrolling social media and watching streaming videos. These activities are fun, but they can make us less active and more isolated. Some teenagers even have eye problems or poor sleep because of too much screen time. To stay healthy, I believe we should limit screen time and spend at least one hour a day playing sports or traditional games outdoors.",
  "Compared to our grandparents' generation, young people in Vietnam today enjoy much greater freedom of choice. In the past, parents often decided their children's jobs and even their marriage partners, and young people usually followed family traditions, whereas today teenagers are encouraged to follow their passions and choose their own careers. Thanks to the internet, we have access to global information and many chances for higher education, even studying abroad. We can choose from many new jobs, such as programmer, designer or content creator. Having more choices is wonderful, provided that we make decisions responsibly, listen to good advice and work hard to reach our goals."
 ];
-const EXTA = [
+const G9EXTA = [
  ["I think teenagers learn more from mistakes, because when we fail, we remember the lesson for a long time and try harder next time. However, positive experiences also give us confidence, so both are useful.",
   "I would like to try volunteering at a summer camp, because I have never done it and I want to help others while learning new skills."],
  ["Many students spend too much time indoors because they are busy with homework and extra classes, and they find phones and games more convenient than going outside.",
@@ -242,34 +242,178 @@ const EXTA = [
   "I wish the close neighbourhood spirit still existed today, when people knew and helped each other and children played together outside every afternoon."]
 ];
 
+/* ---------- GRADE 6 ---------- */
+const G6P1 = [
+ [4,"Where do you live? What places are there near your house?","I live in Bien Hoa City. There is a park, a supermarket, and a primary school near my house.","There is/are + places in town"],
+ [4,"What do you like most about your neighbourhood?","I love living here because the air is fresh and my neighbours are very friendly and helpful.","because + adjectives of quality"],
+ [4,"Is there anything you dislike about your neighbourhood?","Yes, the main road is a bit noisy and crowded during rush hour in the morning.","noisy, crowded, rush hour"],
+ [4,"Is your neighbourhood quieter or busier than the city centre?","My neighbourhood is much quieter and cleaner than the city centre, so it is great for relaxing.","Comparative short adjectives (-er + than)"],
+ [4,"Are the streets in your area wider or narrower than those in Ho Chi Minh City?","The streets in my area are narrower than those in Ho Chi Minh City, so there are fewer traffic jams.","wider / narrower than"],
+ [4,"How do you get from your house to your school every day?","I go straight down Le Duan Street, turn left at the traffic lights, and my school is on the right.","go straight, turn left/right, on the right"],
+ [4,"Excuse me, could you tell me the way to the nearest convenience store?","Sure! Go past the post office, take the second turning on the left, and you will see it opposite the park.","go past, take the second turning, opposite"],
+ [4,"Where do you and your friends usually hang out at the weekend?","We usually hang out at the local park to play badminton or chat at a small milk tea shop nearby.","hang out, local park, nearby"],
+ [4,"Is living in the suburbs more peaceful than living in a big city?","Yes, living in the suburbs is more peaceful and cheaper than living in a big city.","Comparative long adjectives (more + adj + than)"],
+ [4,"What new facility would make your neighbourhood better?","I think a modern public library or a bigger sports centre would make my neighbourhood much better.","public library, sports centre"],
+ [5,"Can you name two famous natural wonders in Vietnam?","Two famous natural wonders in Vietnam are Ha Long Bay in Quang Ninh and Son Doong Cave in Quang Binh.","bay, cave, island, waterfall"],
+ [5,"Have you ever visited a famous beach or mountain in Vietnam? Where was it?","Yes, I visited Vung Tau beach with my family last summer, and the sea was really blue and clean.","beach, mountain, Past Simple"],
+ [5,"What is special about Ha Long Bay?","Ha Long Bay is famous for its thousands of limestone islands, clear emerald water, and amazing caves.","islands, caves, amazing scenery"],
+ [5,"What activities can tourists do when they visit Phu Quoc Island or Nha Trang?","Tourists can go swimming, take boat trips, try fresh seafood, and watch the sunset on the beach.","go swimming, take boat trips, seafood"],
+ [5,"What things must you pack in your backpack when you go hiking in the mountains?","We must bring a compass, a waterproof coat, walking boots, water, and some plasters.","must + V, compass, waterproof coat, plaster"],
+ [5,"Why must we bring suncream and a hat when going to the beach?","We must bring suncream and a hat to protect our skin from the hot sun.","suncream, protect from the sun"],
+ [5,"What mustn't tourists do when they visit a national park or forest?","Tourists mustn't litter, pick wild flowers, or make a fire in the forest because it is dangerous.","mustn't + V, litter, pick flowers"],
+ [5,"Do you need a sleeping bag and a tent for an overnight camping trip?","Yes, we definitely need a tent and a warm sleeping bag because it gets cold in the mountains at night.","tent, sleeping bag, overnight trip"],
+ [5,"Which natural wonder in Vietnam would you like to visit next summer? Why?","I would like to visit Fansipan Mountain in Sa Pa because I want to see the sea of clouds from the peak.","would like to + V, mountain peak"],
+ [5,"Do you prefer visiting beaches or mountains for your holiday? Why?","I prefer visiting beaches because I love swimming in the sea and building sandcastles with my brother.","prefer + V-ing, reasons"]
+];
+const G6P2 = [
+ [4,"Describe Your Neighbourhood",
+  ["Where your neighbourhood is located (city/town/suburb)","What places and facilities are nearby (parks, markets, schools, cafes)","Compare your neighbourhood with another area (quieter, cleaner, more peaceful)","What you like most about living there"],
+  "I live in a neighbourhood in _. Near my house, there is a _, a _, and a _. Compared to the city centre, my neighbourhood is [quieter / cleaner / more peaceful]. I really love living here because _.",
+  ["How do you give directions from your school to the nearest supermarket?","If you could change one thing in your neighbourhood, what would it be?"]],
+ [4,"Compare Life in Your Neighbourhood and a Big City",
+  ["Describe the streets, buildings, and air in your area","Compare traffic, noise, and cost of living (cheaper, less crowded, narrower)","Where you usually spend time with friends","Which place you prefer for the future and why"],
+  "In my neighbourhood, the streets are _ and the air is _. Life here is [more peaceful / cheaper] than in a big city like Ho Chi Minh City. At weekends, I often meet my friends at _. Overall, I prefer _ because _.",
+  ["What are the disadvantages of living in a very quiet neighbourhood?","Why do many young people move to big cities to study or work?"]],
+ [4,"Give Directions Around Your Town / School Area",
+  ["Choose two places in your town (e.g., from your school to a park/bookstore/market)","Mention landmarks along the way (traffic lights, crossroads, post office, bridge)","Use clear direction phrases (go straight, turn left/right, go past, opposite)","Explain why this destination is popular with students"],
+  "Today, I will tell you how to get from my school to _. First, go out of the school gate and _. Then, _ at the traffic lights. You will see it [next to / opposite] _. Many students go there to _.",
+  ["What should a visitor do if they get lost in your town?","Is it easy to travel around your town by bicycle? Why or why not?"]],
+ [4,"My Dream Neighbourhood",
+  ["Where your dream neighbourhood is situated (by the sea, near mountains, eco-city)","Modern and green facilities it has (cycling lanes, big parks, smart library, clean river)","What the people and environment are like","Why it is better than your current area"],
+  "My dream neighbourhood is located _. It has many wonderful facilities such as _, _, and _. The environment is much [cleaner / greener] than where I live now, and people can easily _. I would love to live there because _.",
+  ["How can students help keep their current neighbourhood clean and green?","Do you think parks are more important than shopping malls? Why?"]],
+ [4,"A Popular Hangout Spot in My Neighbourhood",
+  ["Name of the place (local park, sports centre, bookstore, square)","Where it is located in your neighbourhood","What people of different ages do there in the morning and evening","How often you go there and who you go with"],
+  "One popular place in my neighbourhood is _. It is located on _ Street, opposite _. In the afternoon, many people come here to _ and _. I usually go there with _ because _.",
+  ["Is this place busier on weekdays or at weekends?","What rules should people follow when using public parks?"]],
+ [5,"Talk About a Famous Natural Wonder of Vietnam",
+  ["Name of the natural wonder and where it is (Ha Long Bay, Son Doong Cave, Phu Quoc, Fansipan)","What makes its scenery special (islands, mountains, clear water, caves)","Activities tourists can enjoy there","Rules visitors must / mustn't follow to protect nature"],
+  "One famous natural wonder in Vietnam is _. It is located in _ Province. It is well-known for its _. When visiting, tourists can _ and _, but they mustn't _ to keep it clean.",
+  ["Why is it important for everyone to protect Vietnam's natural wonders?","How can students help promote Vietnamese tourism to foreign friends?"]],
+ [5,"Plan a Weekend Camping / Hiking Trip",
+  ["Where you want to go and who you want to go with (family or classmates)","Essential items you must pack (tent, sleeping bag, compass, water, plasters, suncream)","Fun outdoor activities you plan to do","Safety rules everyone must follow"],
+  "Next month, I plan to go on a camping trip to _ with my _. We must pack essential items like a _, _, and _. During the trip, we will _ and take lots of photos. Remember, we mustn't _.",
+  ["What happens if you forget to bring a compass or a torch on a mountain trip?","Do you think camping is better than staying in a luxury hotel? Why?"]],
+ [5,"A Memorable Trip to a Beach or Mountain in Vietnam",
+  ["Where and when you went","How you travelled there and what the weather was like","What natural scenery you saw and activities you did","Your feelings about the trip"],
+  "Last summer, I visited _ with my _. We travelled there by _ and the weather was _. I was amazed by the _ and we had a great time _. It was an unforgettable trip because _.",
+  ["What souvenirs or local food did you try on that trip?","Would you like to return to that place in the future? Why?"]],
+ [5,"How to Be a Responsible Eco-Tourist",
+  ["Why natural wonders (beaches, forests, caves) are in danger from pollution","3 things tourists MUST do (bring reusable bottles, follow trails, put rubbish in bins)","3 things tourists MUSTN'T do (litter, feed wild animals, break rocks/corals)","Benefits of protecting nature for future generations"],
+  "Many natural wonders in Vietnam are attracting millions of tourists, so we must protect them. First, visitors must _ and _. Second, they mustn't _ or _ because it harms the environment. If we all act responsibly, our nature will stay beautiful forever.",
+  ["Have you ever seen tourists littering at a beach or park? How did you feel?","What punishment should people get if they damage national parks?"]],
+ [5,"Beaches vs. Mountains: Which Holiday Destination Is Better?",
+  ["Mention one famous beach and one famous mountain area in Vietnam","Compare the weather, scenery, and activities at both places","Explain what special items you must pack for each","State your personal preference and reasons"],
+  "Vietnam has both stunning beaches like _ and majestic mountains like _. At the beach, you can _, whereas in the mountains, you can _. Personally, I prefer visiting _ because _.",
+  ["Which season is the best time to visit mountains in Northern Vietnam?","What kind of clothes must you pack if you visit Da Lat or Sa Pa in winter?"]]
+];
+const G6TALK = [
+ "I live in a neighbourhood in Bien Hoa City, in Dong Nai Province. Near my house, there is a park, a market, and a primary school. There is also a small cafe where my parents like to drink coffee. Compared to the city centre, my neighbourhood is quieter and cleaner, and there are many trees. In the morning, I can hear birds singing. My neighbours are friendly and helpful, and we often say hello to each other. I really love living here because it is peaceful and everything I need is near my house.",
+ "In my neighbourhood, the streets are narrow and quiet, and the air is fresh because there are many trees. The buildings are small, and most families live in houses, not tall apartment blocks. Life here is more peaceful and cheaper than in a big city like Ho Chi Minh City. There are fewer cars, so there is less noise and there are fewer traffic jams. At weekends, I often meet my friends at the local park to play badminton or ride our bikes. Overall, I prefer my neighbourhood because it is calm, safe and friendly. But in the future, I may move to a big city to study at university.",
+ "Today, I will tell you how to get from my school to the city bookstore. First, go out of the school gate and turn right. Go straight along the street and go past the post office. Then, turn left at the traffic lights. Walk for about two minutes and cross the small bridge. You will see the bookstore opposite the park, next to a milk tea shop. It takes about ten minutes on foot. Many students go there to buy comic books, notebooks and pens, and to read new books after school. It is cheap and the staff are very friendly.",
+ "My dream neighbourhood is located by the sea, near some green mountains. It has many wonderful facilities such as cycling lanes, a big park, and a smart library with computers and robots. There is also a clean river where people can go boating. The environment is much cleaner and greener than where I live now, and people can easily walk or cycle everywhere, so there is no pollution. The people there are friendly, and they always help each other. I would love to live there because it is quiet, beautiful and good for my health.",
+ "One popular place in my neighbourhood is Hoa Binh Park. It is located on Nguyen Trai Street, opposite the post office. In the morning, old people come here to walk and do exercise. In the afternoon, many people come here to play football and fly kites. Children play on the swings, and parents sit and chat under the trees. In the evening, the park is cool and full of lights. I usually go there with my best friend and my little brother because it is near my house and it is free. We go there about three times a week.",
+ "One famous natural wonder in Vietnam is Ha Long Bay. It is located in Quang Ninh Province, in the north of Vietnam. It is well-known for its thousands of limestone islands, clear emerald water and beautiful caves. When visiting, tourists can take a boat trip around the islands and explore amazing caves like Sung Sot Cave. They can also go kayaking and try fresh seafood. But they mustn't throw rubbish into the water, to keep it clean. Ha Long Bay is a World Heritage Site, so everyone must help protect it.",
+ "Next month, I plan to go on a camping trip to Ba Vi National Park with my classmates. We must pack essential items like a tent, a warm sleeping bag, and a compass. We must also bring water, plasters, a torch and suncream. During the trip, we will hike up the mountain, have a picnic and sing songs together at night. We will take lots of photos too. Everyone must stay with the group and listen to the teacher. Remember, we mustn't walk alone in the forest or leave rubbish behind. I think it will be a fun and exciting trip.",
+ "Last summer, I visited Nha Trang with my family. We travelled there by train, and the weather was sunny and hot. When we arrived, I was amazed by the long white beach and the clear blue sea. We had a great time swimming, building sandcastles and taking a boat trip to some small islands. In the evening, we ate fresh seafood near the beach and watched the sunset. I felt very happy and relaxed. It was an unforgettable trip because I spent time with my family and saw such a beautiful sea.",
+ "Many natural wonders in Vietnam are attracting millions of tourists, so we must protect them. Today, many beaches, forests and caves are in danger because of rubbish and pollution. First, visitors must bring reusable bottles and follow the trails. They must also put their rubbish in the bins. Second, they mustn't litter or feed wild animals because it harms the environment. They also mustn't break rocks or corals. If we protect nature now, our children and grandchildren can enjoy it in the future. If we all act responsibly, our nature will stay beautiful forever.",
+ "Vietnam has both stunning beaches like Phu Quoc and majestic mountains like Sa Pa. Phu Quoc is hot and sunny, with white sand and blue water. Sa Pa is cool, with green rice terraces and high mountains. At the beach, you can go swimming and build sandcastles, whereas in the mountains, you can go hiking and see the sea of clouds. For the beach, you must pack suncream, a hat and a swimsuit. For the mountains, you must bring a warm jacket and walking boots. Personally, I prefer visiting beaches because I love swimming and eating fresh seafood."
+];
+const G6EXTA = [
+ ["From my school, go straight down the main street for about five minutes, turn right at the traffic lights, and the supermarket is on the left, next to the bank.",
+  "I would build a big park with more trees, because children need a safe place to play and the air would be fresher."],
+ ["A very quiet neighbourhood can be boring because there are not many shops, cinemas or places for young people. It may also be far from big hospitals and good schools.",
+  "Many young people move to big cities because there are better universities, more jobs and higher salaries. Big cities are also more exciting and modern."],
+ ["They should look at a map on their phone or ask a local person for help. They can also go into a shop or ask a police officer.",
+  "Yes, it is quite easy because my town is small and the streets are flat. However, the main road is busy at rush hour, so we must be careful."],
+ ["Students can put rubbish in the bins, plant trees and flowers, and join clean-up days at weekends. We can also use less plastic.",
+  "Yes, I think parks are more important, because they give us fresh air and a place to exercise and play. Shopping malls are fun, but we don't need them every day."],
+ ["It is busier at weekends, because people don't go to work or school, so families come to relax and play together.",
+  "People must put rubbish in the bins and keep their dogs on a lead. They mustn't pick flowers, write on the benches or make too much noise."],
+ ["It is important because natural wonders are beautiful and bring tourists to Vietnam. If we don't protect them, our children won't be able to see them.",
+  "Students can share photos and videos of beautiful places online, talk to foreign visitors in English, and tell them about Vietnamese food and culture."],
+ ["If you forget a compass, you can get lost. If you forget a torch, you can't see the path at night, so it can be very dangerous.",
+  "I think camping is better because it is cheaper, more fun, and we can enjoy nature with our friends. But a luxury hotel is more comfortable."],
+ ["I tried grilled seafood and fish cake noodle soup, and I bought some shell bracelets for my friends.",
+  "Yes, I would love to go back, because the beach was beautiful and I want to try snorkelling next time."],
+ ["Yes, I once saw some tourists leave plastic bottles on the beach. I felt angry and sad, so I picked them up and put them in the bin.",
+  "I think they should pay a big fine and help clean the park. They should also learn why nature is important."],
+ ["I think autumn, from September to November, is the best time, because the weather is cool and dry and the rice fields are golden.",
+  "You must pack warm clothes like a thick coat, a scarf, gloves, a hat and warm socks, because it is very cold there in winter."]
+];
+
+const GRADES = {
+ "9": {
+  eyebrow:"Global Success 9 · B1 Level · End-of-Term 1",
+  title:"Grade 9 Speaking Practice & Review Bank",
+  units:[[5,"Unit 5: Our Experiences"],[6,"Unit 6: Vietnamese Lifestyle: Then and Now"]],
+  p1note:"<b>Exam strategy:</b> In the real test, the examiner asks 4 random questions (2 per unit). Always answer in a COMPLETE SENTENCE (Subject + Verb) with a reason or extra detail.",
+  p2note:"<b>Teacher's note:</b> Encourage students to brainstorm with keywords rather than memorising a complete script. Students should speak naturally for 45–90 seconds and answer the extension questions spontaneously.",
+  P1:G9P1, P2:G9P2, TALK:G9TALK, EXTA:G9EXTA },
+ "6": {
+  eyebrow:"Global Success 6 · A1+ / A2 Entry · End-of-Term 1",
+  title:"Grade 6 Speaking Practice & Review Bank",
+  units:[[4,"Unit 4: My Neighbourhood"],[5,"Unit 5: Natural Wonders of Vietnam"]],
+  p1note:"<b>Exam strategy:</b> In the real test, the examiner asks 4 random questions (2 per unit). Always answer in a COMPLETE SENTENCE (Subject + Verb) with a reason or extra detail to secure the full 0.25 pt per question.",
+  p2note:"<b>How to practise Part 2:</b> Take 1 minute to brainstorm ideas using the Bullet Cues (do not write full sentences to memorise!). Speak naturally for 45–90 seconds. Use the Sentence Frame only if you get stuck (capped at 0.75 pt in the exam). Practise answering the 2 Extension Questions spontaneously to earn the full 1.0 pt.",
+  P1:G6P1, P2:G6P2, TALK:G6TALK, EXTA:G6EXTA }
+};
+
 const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
 const frame = s => esc(s).replace(/_/g,'<span class="blank"></span>');
 const sum = (closed, open) => `<summary><span class="lbl-closed">${closed}</span><span class="lbl-open">${open}</span></summary>`;
-const col = u => u===5 ? "var(--u5)" : "var(--u6)";
+const $ = id => document.getElementById(id);
 
-P1.forEach(([u,q,a,k],i)=>{
-  const el=document.createElement("article");
-  el.className="card p1card"; el.dataset.unit=u; el.dataset.idx=i; el.style.setProperty("--c",col(u));
-  el.innerHTML=`<div class="q"><div class="num">${i+1}</div><p class="qtext">${esc(q)}</p></div>
-  <details>${sum("Show answer","Hide answer")}<div class="ans"><p>${esc(a)}</p><p class="key"><b>Key</b>${esc(k)}</p></div></details>`;
-  document.getElementById(u===5?"list-u5":"list-u6").append(el);
-});
-P2.forEach(([u,t,cues,fr,ext],i)=>{
-  const el=document.createElement("article");
-  el.className="card"; el.style.setProperty("--c",col(u));
-  el.innerHTML=`<div class="q"><div class="num">T${i+1}</div><div style="min-width:0"><p class="qtext">${esc(t)}</p><div class="topic-unit">45–90 second talk</div></div></div>
-  <div class="tags">
-    <details>${sum("Show bullet cues","Hide bullet cues")}<div class="ans"><ul>${cues.map(c=>`<li>${esc(c)}</li>`).join("")}</ul></div></details>
-    <details>${sum("Show sentence frame","Hide sentence frame")}<div class="ans"><p>${frame(fr)}</p></div></details>
-  </div>
-  <details>${sum("Show model answer","Hide model answer")}<div class="ans"><p>${esc(TALK[i])}</p></div></details>
-  <div class="ext"><h4>Extension questions</h4><ol>${ext.map((e,j)=>`<li><p class="extq">${esc(e)}</p><details>${sum("Show answer","Hide answer")}<div class="ans"><p>${esc(EXTA[i][j])}</p></div></details></li>`).join("")}</ol></div>`;
-  document.getElementById(u===5?"list-t5":"list-t6").append(el);
-});
+let G = GRADES["9"];
+function unitBlock(parent, color, name){
+  const h=document.createElement("h3"); h.className="unit"; h.style.setProperty("--c",color); h.textContent=name;
+  const list=document.createElement("div"); list.className="list";
+  parent.append(h, list); return list;
+}
+function render(g){
+  G = GRADES[g];
+  document.title = G.title.replace(" Practice & Review"," Review");
+  $("eyebrow").textContent=G.eyebrow; $("title").textContent=G.title;
+  $("units").textContent=G.units.map(u=>u[1]).join(" · ");
+  $("p1note").innerHTML=G.p1note; $("p2note").innerHTML=G.p2note;
+  const colors=["var(--u5)","var(--u6)"];
+  const b1=$("p1body"), b2=$("p2body"); b1.innerHTML=""; b2.innerHTML="";
+  const L1=G.units.map((u,k)=>unitBlock(b1,colors[k],u[1]));
+  const L2=G.units.map((u,k)=>unitBlock(b2,colors[k],u[1]));
+  const ui = u => G.units.findIndex(x=>x[0]===u);
 
-/* filters */
-const p1=document.getElementById("p1"), p2=document.getElementById("p2");
-const fbtns=[...document.querySelectorAll(".seg button")];
+  G.P1.forEach(([u,q,a,k],i)=>{
+    const el=document.createElement("article");
+    el.className="card p1card"; el.dataset.unit=u; el.dataset.idx=i; el.style.setProperty("--c",colors[ui(u)]);
+    el.innerHTML=`<div class="q"><div class="num">${i+1}</div><p class="qtext">${esc(q)}</p></div>
+    <details>${sum("Show answer","Hide answer")}<div class="ans"><p>${esc(a)}</p><p class="key"><b>Key</b>${esc(k)}</p></div></details>`;
+    L1[ui(u)].append(el);
+  });
+  G.P2.forEach(([u,t,cues,fr,ext],i)=>{
+    const el=document.createElement("article");
+    el.className="card"; el.style.setProperty("--c",colors[ui(u)]);
+    el.innerHTML=`<div class="q"><div class="num">T${i+1}</div><div style="min-width:0"><p class="qtext">${esc(t)}</p><div class="topic-unit">45–90 second talk</div></div></div>
+    <div class="tags">
+      <details>${sum("Show bullet cues","Hide bullet cues")}<div class="ans"><ul>${cues.map(c=>`<li>${esc(c)}</li>`).join("")}</ul></div></details>
+      <details>${sum("Show sentence frame","Hide sentence frame")}<div class="ans"><p>${frame(fr)}</p></div></details>
+    </div>
+    <details>${sum("Show model answer","Hide model answer")}<div class="ans"><p>${esc(G.TALK[i])}</p></div></details>
+    <div class="ext"><h4>Extension questions</h4><ol>${ext.map((e,j)=>`<li><p class="extq">${esc(e)}</p><details>${sum("Show answer","Hide answer")}<div class="ans"><p>${esc(G.EXTA[i][j])}</p></div></details></li>`).join("")}</ol></div>`;
+    L2[ui(u)].append(el);
+  });
+  gbtns.forEach(b=>b.setAttribute("aria-pressed", b.dataset.g===g));
+  clearPick(); setFilter("all");
+}
+
+/* grade switch, remembered in the link (#grade6 / #grade9) */
+const gbtns=[...document.querySelectorAll(".seg.grade button")];
+gbtns.forEach(b=>b.addEventListener("click",()=>{ location.hash="grade"+b.dataset.g; }));
+function fromHash(){ const m=location.hash.match(/^#grade(6|9)$/); render(m?m[1]:"9"); window.scrollTo({top:0}); }
+window.addEventListener("hashchange", fromHash);
+
+/* part filter */
+const p1=$("p1"), p2=$("p2");
+const fbtns=[...document.querySelectorAll(".seg.part button")];
 function setFilter(f){
   fbtns.forEach(b=>b.setAttribute("aria-pressed", b.dataset.f===f));
   p1.hidden = f==="p2"; p2.hidden = f==="p1";
@@ -278,23 +422,22 @@ fbtns.forEach(b=>b.addEventListener("click",()=>{clearPick();setFilter(b.dataset
 
 /* open / close */
 const visibleDetails=()=>[...document.querySelectorAll("details")].filter(d=>!d.closest("[hidden]"));
-document.getElementById("openall").onclick=()=>visibleDetails().forEach(d=>d.open=true);
-document.getElementById("closeall").onclick=()=>document.querySelectorAll("details").forEach(d=>d.open=false);
+$("openall").onclick=()=>visibleDetails().forEach(d=>d.open=true);
+$("closeall").onclick=()=>document.querySelectorAll("details").forEach(d=>d.open=false);
 
 /* random 4: 2 per unit, like the real exam */
-const pickBtn=document.getElementById("pick"), info=document.getElementById("pickinfo");
+const pickBtn=$("pick"), info=$("pickinfo");
 function clearPick(){
   document.querySelectorAll(".p1card").forEach(c=>{c.hidden=false;c.classList.remove("picked")});
-  document.querySelectorAll("#p1 h3.unit").forEach(h=>h.hidden=false);
   info.hidden=true; pickBtn.setAttribute("aria-pressed","false");
 }
 function two(u){const c=[...document.querySelectorAll(`.p1card[data-unit="${u}"]`)];c.sort(()=>Math.random()-.5);return c.slice(0,2)}
 pickBtn.onclick=()=>{
   clearPick(); setFilter("p1");
-  const chosen=[...two(5),...two(6)];
+  const chosen=[...two(G.units[0][0]),...two(G.units[1][0])];
   document.querySelectorAll(".p1card").forEach(c=>{c.hidden=!chosen.includes(c); c.querySelector("details").open=false});
   chosen.forEach(c=>c.classList.add("picked"));
-  info.textContent=`Exam practice: questions ${chosen.map(c=>+c.dataset.idx+1).join(", ")} (2 from Unit 5, 2 from Unit 6). Tap "Pick 4 random" again for a new set, or "All" to see every question.`;
+  info.textContent=`Exam practice: questions ${chosen.map(c=>+c.dataset.idx+1).join(", ")} (2 from Unit ${G.units[0][0]}, 2 from Unit ${G.units[1][0]}). Tap "Pick 4 random" again for a new set, or "All" to see every question.`;
   info.hidden=false; pickBtn.setAttribute("aria-pressed","true");
   window.scrollTo({top:0});
 };
@@ -304,6 +447,8 @@ let scale=1;
 try{scale=parseFloat(localStorage.getItem("g9scale"))||1}catch(e){}
 const apply=()=>{document.documentElement.style.setProperty("--scale",scale);try{localStorage.setItem("g9scale",scale)}catch(e){}};
 apply();
-document.getElementById("bigger").onclick=()=>{scale=Math.min(1.8,+(scale+.1).toFixed(2));apply()};
-document.getElementById("smaller").onclick=()=>{scale=Math.max(.8,+(scale-.1).toFixed(2));apply()};
+$("bigger").onclick=()=>{scale=Math.min(1.8,+(scale+.1).toFixed(2));apply()};
+$("smaller").onclick=()=>{scale=Math.max(.8,+(scale-.1).toFixed(2));apply()};
+
+fromHash();
 </script>
