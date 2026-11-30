@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>body{margin:0}[hidden]{display:none!important}</style>
-<title>Grade 6 &amp; 9 Speaking Review</title>
+<title>Grade 6, 9, 10 &amp; 11 Speaking Review</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -107,6 +107,7 @@ summary:hover{border-color:var(--accent)}
   <div class="seg grade" role="group" aria-label="Grade">
     <button id="g-9" data-g="9" aria-pressed="true">Grade 9</button>
     <button id="g-6" data-g="6" aria-pressed="false">Grade 6</button>
+    <button id="g-10" data-g="10" aria-pressed="false">Grade 10–11</button>
   </div>
   <div class="seg part" role="group" aria-label="Show part">
     <button id="f-all" data-f="all" aria-pressed="true">All</button>
@@ -346,6 +347,33 @@ const G6EXTA = [
   "You must pack warm clothes like a thick coat, a scarf, gloves, a hat and warm socks, because it is very cold there in winter."]
 ];
 
+const G10P1 = [
+ [1,"What can volunteers do to help their community?","Volunteers can clean up parks and beaches, teach poor children, and help old people in their neighbourhood.","can + verb; list of 3 actions"],
+ [1,"Do you think volunteering is important?","Yes, I think it is very important because it helps people in need and makes our community a better place.","I think … because …"],
+ [2,"Do you have any smart devices in your house?","Yes, we do. We have a smart TV and a robot vacuum cleaner, and my parents use a smart speaker to play music.","We have … and …"],
+ [2,"Do you use any devices to help with your study?","Yes, I use my laptop to search for information and my phone to learn new English words with an app.","use + device + to + verb"]
+];
+const G10P2 = [
+ [1,"Describe a time when you participated in a volunteer event.",
+  ["When and where it was","Who you went with","What you did there","How you felt and what you learned"],
+  "Last _, I joined a volunteer event at _ with my _. We _ and _. I felt _ because _. I learned that _.",
+  ["Should schools ask all students to do volunteer work?","What other volunteer activity would you like to try?"]],
+ [2,"Describe your favourite technology invention.",
+  ["What the invention is","How you use it","Why it is useful","Why it is your favourite"],
+  "My favourite invention is the _. I use it to _ and _. It is very useful because _. I like it most because _.",
+  ["Do you think young people use technology too much?","What invention would you like to see in the future?"]]
+];
+const G10TALK = [
+ "Last summer, I joined a volunteer event at a beach near my city with my classmates and our teacher. In the morning, we picked up plastic bottles, bags and other rubbish on the beach. In the afternoon, we planted some trees and gave leaflets to tourists about keeping the beach clean. It was hot and tiring, but we worked together and had a lot of fun. At the end of the day, the beach looked much cleaner. I felt proud and happy because we helped our community. I learned that small actions can make a big difference.",
+ "My favourite technology invention is the smartphone. I use it every day to call my family, chat with my friends and listen to music. I also use it for my study. For example, I search for information, watch English videos and learn new words with apps. It is very useful because it is small, fast and I can take it everywhere. It also has a camera, so I can take photos of my notes and beautiful places. I like it most because it helps me learn and keeps me connected with people I love. However, I try not to use it too much."
+];
+const G10EXTA = [
+ ["Yes, I think so, because volunteer work teaches students to be kind and responsible. But schools should let students choose the activity they like.",
+  "I would like to teach English to young children in the countryside, because I love children and I want to help them learn."],
+ ["Yes, I think many young people use their phones too much. They should spend more time doing sports and talking with their families.",
+  "I would like to see a robot that can do all the housework, so people have more free time to relax and study."]
+];
+
 const GRADES = {
  "9": {
   eyebrow:"Global Success 9 · B1 Level · End-of-Term 1",
@@ -360,7 +388,14 @@ const GRADES = {
   units:[[4,"Unit 4: My Neighbourhood"],[5,"Unit 5: Natural Wonders of Vietnam"]],
   p1note:"<b>Exam strategy:</b> In the real test, the examiner asks 4 random questions (2 per unit). Always answer in a COMPLETE SENTENCE (Subject + Verb) with a reason or extra detail to secure the full 0.25 pt per question.",
   p2note:"<b>How to practise Part 2:</b> Take 1 minute to brainstorm ideas using the Bullet Cues (do not write full sentences to memorise!). Speak naturally for 45–90 seconds. Use the Sentence Frame only if you get stuck (capped at 0.75 pt in the exam). Practise answering the 2 Extension Questions spontaneously to earn the full 1.0 pt.",
-  P1:G6P1, P2:G6P2, TALK:G6TALK, EXTA:G6EXTA }
+  P1:G6P1, P2:G6P2, TALK:G6TALK, EXTA:G6EXTA },
+ "10": {
+  eyebrow:"Grades 10 & 11 · Speaking Practice",
+  title:"Grade 10 & 11 Speaking Practice & Review Bank",
+  units:[[1,"Volunteering & Community"],[2,"Technology & Smart Devices"]],
+  p1note:"<b>Task 1 (Personal &amp; Immediate Questions):</b> Answer in a COMPLETE SENTENCE and add a reason or an example. Short and clear is fine.",
+  p2note:"<b>Task 2 (Individual Long Turn):</b> Take 1 minute to think using the bullet cues, then speak for 45–90 seconds. Use the sentence frame only if you get stuck, and practise the extension questions.",
+  P1:G10P1, P2:G10P2, TALK:G10TALK, EXTA:G10EXTA }
 };
 
 const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
@@ -409,10 +444,10 @@ function render(g){
   clearPick(); setFilter("all");
 }
 
-/* grade switch, remembered in the link (#grade6 / #grade9) */
+/* grade switch, remembered in the link (#grade6 / #grade9 / #grade10) */
 const gbtns=[...document.querySelectorAll(".seg.grade button")];
 gbtns.forEach(b=>b.addEventListener("click",()=>{ location.hash="grade"+b.dataset.g; }));
-function fromHash(){ const m=location.hash.match(/^#grade(6|9)$/); render(m?m[1]:"9"); window.scrollTo({top:0}); }
+function fromHash(){ const m=location.hash.match(/^#grade(6|9|10)$/); render(m?m[1]:"9"); window.scrollTo({top:0}); }
 window.addEventListener("hashchange", fromHash);
 
 /* part filter */
