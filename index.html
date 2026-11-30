@@ -90,6 +90,8 @@ summary:hover{border-color:var(--accent)}
 .ext .ans p{font-size:1.1rem}
 .topic-unit{font-size:.85rem;color:var(--muted);font-weight:700}
 #p1body,#p2body{display:grid;gap:1rem}
+.fs header.top,.fs .bar{display:none}
+.fsexit{position:fixed;z-index:20;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--accent);color:var(--paper);border-color:var(--accent);box-shadow:0 4px 14px rgb(0 0 0 / .25)}
 .pickinfo{background:var(--answer);border:2px solid var(--answer-line);border-radius:12px;padding:.7rem 1rem;font-weight:700}
 @media (max-width:600px){h1{font-size:1.6rem}.qtext{font-size:1.1rem}.q{gap:.6rem}.spacer{display:none}}
 @media (prefers-reduced-motion:reduce){summary::before{transition:none}}
@@ -114,7 +116,7 @@ summary:hover{border-color:var(--accent)}
   <button id="openall">Open all answers</button>
   <button id="closeall">Close all</button>
   <button id="pick">Pick 4 random</button>
-  <button id="fs" aria-pressed="false">Full screen</button>
+  <button id="fs">Full screen</button>
   <span class="spacer"></span>
   <div class="size" role="group" aria-label="Text size">
     <button id="smaller" aria-label="Smaller text">A−</button>
@@ -122,6 +124,7 @@ summary:hover{border-color:var(--accent)}
   </div>
 </div></div>
 
+<button id="fsexit" class="fsexit" hidden>Exit full screen</button>
 <main><div class="wrap">
   <div id="pickinfo" class="pickinfo" hidden></div>
   <section class="part" id="p1">
@@ -451,19 +454,21 @@ apply();
 $("bigger").onclick=()=>{scale=Math.min(1.8,+(scale+.1).toFixed(2));apply()};
 $("smaller").onclick=()=>{scale=Math.max(.8,+(scale-.1).toFixed(2));apply()};
 
-/* full screen */
-const fsBtn=$("fs"), root=document.documentElement;
+/* full screen: hides the title and button bar, shows only questions and answers */
+const fsBtn=$("fs"), fsExit=$("fsexit"), root=document.documentElement;
 const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
-const fsOK=root.requestFullscreen||root.webkitRequestFullscreen;
-if(!fsOK) fsBtn.hidden=true;
-fsBtn.onclick=async()=>{
-  try{
-    if(fsEl()) await (document.exitFullscreen||document.webkitExitFullscreen).call(document);
-    else await (root.requestFullscreen||root.webkitRequestFullscreen).call(root);
-  }catch(e){ fsBtn.textContent="Full screen not allowed here"; setTimeout(syncFs,2500); }
-};
-function syncFs(){ const on=!!fsEl(); fsBtn.textContent=on?"Exit full screen":"Full screen"; fsBtn.setAttribute("aria-pressed",on); }
-document.addEventListener("fullscreenchange",syncFs); document.addEventListener("webkitfullscreenchange",syncFs);
+async function enterFs(){
+  root.classList.add("fs"); fsExit.hidden=false; window.scrollTo({top:0});
+  try{ const r=root.requestFullscreen||root.webkitRequestFullscreen; if(r) await r.call(root); }catch(e){}
+}
+async function exitFs(){
+  root.classList.remove("fs"); fsExit.hidden=true;
+  try{ if(fsEl()) await (document.exitFullscreen||document.webkitExitFullscreen).call(document); }catch(e){}
+}
+fsBtn.onclick=enterFs; fsExit.onclick=exitFs;
+function onFsChange(){ if(!fsEl() && root.classList.contains("fs")) exitFs(); }
+document.addEventListener("fullscreenchange",onFsChange); document.addEventListener("webkitfullscreenchange",onFsChange);
+document.addEventListener("keydown",e=>{ if(e.key==="Escape" && root.classList.contains("fs")) exitFs(); });
 
 fromHash();
 </script>
