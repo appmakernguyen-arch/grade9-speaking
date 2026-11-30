@@ -114,6 +114,7 @@ summary:hover{border-color:var(--accent)}
   <button id="openall">Open all answers</button>
   <button id="closeall">Close all</button>
   <button id="pick">Pick 4 random</button>
+  <button id="fs" aria-pressed="false">Full screen</button>
   <span class="spacer"></span>
   <div class="size" role="group" aria-label="Text size">
     <button id="smaller" aria-label="Smaller text">A−</button>
@@ -449,6 +450,20 @@ const apply=()=>{document.documentElement.style.setProperty("--scale",scale);try
 apply();
 $("bigger").onclick=()=>{scale=Math.min(1.8,+(scale+.1).toFixed(2));apply()};
 $("smaller").onclick=()=>{scale=Math.max(.8,+(scale-.1).toFixed(2));apply()};
+
+/* full screen */
+const fsBtn=$("fs"), root=document.documentElement;
+const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+const fsOK=root.requestFullscreen||root.webkitRequestFullscreen;
+if(!fsOK) fsBtn.hidden=true;
+fsBtn.onclick=async()=>{
+  try{
+    if(fsEl()) await (document.exitFullscreen||document.webkitExitFullscreen).call(document);
+    else await (root.requestFullscreen||root.webkitRequestFullscreen).call(root);
+  }catch(e){ fsBtn.textContent="Full screen not allowed here"; setTimeout(syncFs,2500); }
+};
+function syncFs(){ const on=!!fsEl(); fsBtn.textContent=on?"Exit full screen":"Full screen"; fsBtn.setAttribute("aria-pressed",on); }
+document.addEventListener("fullscreenchange",syncFs); document.addEventListener("webkitfullscreenchange",syncFs);
 
 fromHash();
 </script>
