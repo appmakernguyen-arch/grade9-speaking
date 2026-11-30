@@ -1,0 +1,309 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>Grade 9 Speaking Review Bank</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
+<style>
+/* Layout: one wide reading column sized for a classroom smart board; sticky control bar; question cards with native open/close answers */
+:root{
+  --bg:#eef2f6; --paper:#ffffff; --ink:#14233a; --muted:#566377; --line:#d3dbe5;
+  --accent:#0d5c8c; --accent-soft:#e1eef7; --answer:#fff6dc; --answer-line:#e6b53c; --key:#8a5a00;
+  --u5:#0d5c8c; --u6:#2e7d4f;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Atkinson Hyperlegible", "Segoe UI", Verdana, system-ui, sans-serif;
+  --scale:1;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1722; --paper:#18222f; --ink:#e8eef5; --muted:#9fb0c3; --line:#2b394a;
+  --accent:#6cb6e8; --accent-soft:#1d3247; --answer:#2c2615; --answer-line:#c99a2a; --key:#f0c460;
+  --u5:#6cb6e8; --u6:#71c995; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1722; --paper:#18222f; --ink:#e8eef5; --muted:#9fb0c3; --line:#2b394a;
+  --accent:#6cb6e8; --accent-soft:#1d3247; --answer:#2c2615; --answer-line:#c99a2a; --key:#f0c460;
+  --u5:#6cb6e8; --u6:#71c995; color-scheme:dark}
+
+html{font-size:calc(18px * var(--scale))}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1rem;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+header.top{background:var(--paper);border-bottom:1px solid var(--line)}
+header.top .wrap{padding-block:1.4rem 1.1rem;display:grid;gap:.4rem}
+.eyebrow{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+h1{font-family:var(--display);font-weight:800;font-size:2.1rem;line-height:1.1;margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:0;font-size:.95rem}
+
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgb(0 0 0 / .06)}
+.bar .wrap{padding-block:.6rem;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.seg{display:flex;border:2px solid var(--accent);border-radius:12px;overflow:hidden}
+.seg button{border:0;border-radius:0}
+.seg button+button{border-left:2px solid var(--accent)}
+button{font:inherit;font-weight:700;font-size:.95rem;min-height:48px;padding:.4rem 1rem;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent)}
+button[aria-pressed="true"]{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--answer-line);outline-offset:2px}
+.spacer{flex:1}
+.size{display:flex;gap:.3rem}
+.size button{min-width:52px;padding:.4rem .6rem}
+
+main .wrap{padding-block:1.5rem 4rem;display:grid;gap:2.2rem}
+section.part{display:grid;gap:1rem}
+.part-head{display:grid;gap:.35rem}
+h2{font-family:var(--display);font-weight:800;font-size:1.6rem;margin:0;text-wrap:balance}
+.note{margin:0;color:var(--muted);max-width:70ch}
+.note b{color:var(--ink)}
+h3.unit{font-family:var(--display);font-weight:600;font-size:1.15rem;margin:.6rem 0 0;display:flex;align-items:center;gap:.6rem}
+h3.unit::before{content:"";width:14px;height:14px;border-radius:4px;background:var(--c)}
+
+.list{display:grid;gap:.8rem}
+.card{background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:14px;padding:1rem 1.2rem;display:grid;gap:.7rem}
+.card.picked{outline:3px solid var(--answer-line);outline-offset:2px}
+.q{display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:start}
+.num{font-family:var(--display);font-weight:800;font-size:1.3rem;min-width:2.4rem;height:2.4rem;display:grid;place-items:center;border-radius:10px;background:var(--accent-soft);color:var(--c);font-variant-numeric:tabular-nums}
+.qtext{font-size:1.3rem;font-weight:700;line-height:1.35;margin:0;min-width:0}
+
+details{border-radius:10px}
+summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:.5rem;min-height:48px;padding:.3rem 1rem;border-radius:10px;border:2px solid var(--line);font-weight:700;color:var(--accent);user-select:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:.55rem;height:.55rem;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+details[open]>summary::before{transform:rotate(45deg)}
+summary .lbl-open{display:none}
+details[open]>summary .lbl-open{display:inline}
+details[open]>summary .lbl-closed{display:none}
+summary:hover{border-color:var(--accent)}
+.ans{margin-top:.6rem;background:var(--answer);border-left:5px solid var(--answer-line);border-radius:8px;padding:.9rem 1.1rem;display:grid;gap:.5rem}
+.ans p{margin:0;font-size:1.2rem;line-height:1.5}
+.ans .key{font-size:.95rem;color:var(--key);font-style:italic}
+.ans .key b{font-style:normal;text-transform:uppercase;letter-spacing:.06em;font-size:.8rem;margin-right:.4rem}
+.ans ul{margin:0;padding-left:1.3rem;display:grid;gap:.25rem;font-size:1.1rem}
+.blank{display:inline-block;min-width:3.5em;border-bottom:2px solid var(--ink);margin:0 .15em}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem}
+.ext{display:grid;gap:.4rem}
+.ext h4{margin:0;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ext ol{margin:0;padding-left:1.4rem;display:grid;gap:.8rem;font-size:1.1rem}
+.extq{margin:0 0 .4rem;font-weight:700}
+.ext .ans p{font-size:1.1rem}
+.topic-unit{font-size:.85rem;color:var(--muted);font-weight:700}
+.pickinfo{background:var(--answer);border:2px solid var(--answer-line);border-radius:12px;padding:.7rem 1rem;font-weight:700}
+@media (max-width:600px){h1{font-size:1.6rem}.qtext{font-size:1.1rem}.q{gap:.6rem}.spacer{display:none}}
+@media (prefers-reduced-motion:reduce){summary::before{transition:none}}
+</style>
+
+<header class="top"><div class="wrap">
+  <div class="eyebrow">Global Success 9 · B1 Level · End-of-Term 1</div>
+  <h1>Grade 9 Speaking Practice &amp; Review Bank</h1>
+  <p class="sub">Unit 5: Our Experiences · Unit 6: Vietnamese Lifestyle: Then and Now</p>
+</div></header>
+
+<div class="bar"><div class="wrap">
+  <div class="seg" role="group" aria-label="Show part">
+    <button id="f-all" data-f="all" aria-pressed="true">All</button>
+    <button id="f-p1" data-f="p1" aria-pressed="false">Part 1</button>
+    <button id="f-p2" data-f="p2" aria-pressed="false">Part 2</button>
+  </div>
+  <button id="openall">Open all answers</button>
+  <button id="closeall">Close all</button>
+  <button id="pick">Pick 4 random</button>
+  <span class="spacer"></span>
+  <div class="size" role="group" aria-label="Text size">
+    <button id="smaller" aria-label="Smaller text">A−</button>
+    <button id="bigger" aria-label="Bigger text">A+</button>
+  </div>
+</div></div>
+
+<main><div class="wrap">
+  <div id="pickinfo" class="pickinfo" hidden></div>
+  <section class="part" id="p1">
+    <div class="part-head">
+      <h2>Part 1: Short Response Practice</h2>
+      <p class="note"><b>Exam strategy:</b> In the real test, the examiner asks 4 random questions (2 per unit). Always answer in a COMPLETE SENTENCE (Subject + Verb) with a reason or extra detail.</p>
+    </div>
+    <h3 class="unit" style="--c:var(--u5)">Unit 5: Our Experiences</h3>
+    <div class="list" id="list-u5"></div>
+    <h3 class="unit" style="--c:var(--u6)">Unit 6: Then and Now</h3>
+    <div class="list" id="list-u6"></div>
+  </section>
+
+  <section class="part" id="p2">
+    <div class="part-head">
+      <h2>Part 2: Extended Monologue &amp; Discussion</h2>
+      <p class="note"><b>Teacher's note:</b> Encourage students to brainstorm with keywords rather than memorising a complete script. Students should speak naturally for 45–90 seconds and answer the extension questions spontaneously.</p>
+    </div>
+    <h3 class="unit" style="--c:var(--u5)">Unit 5: Our Experiences</h3>
+    <div class="list" id="list-t5"></div>
+    <h3 class="unit" style="--c:var(--u6)">Unit 6: Vietnamese Lifestyle: Then and Now</h3>
+    <div class="list" id="list-t6"></div>
+  </section>
+</div></main>
+
+<script>
+const P1 = [
+ [5,"What is the most memorable experience you have ever had at school?","The most memorable experience I've ever had was going on an overnight camping trip with my class in Grade 8.","Present Perfect + superlative"],
+ [5,"Have you ever tried an exciting or challenging activity like snorkelling or public speaking?","Yes, I have tried public speaking in an English contest; it was nerve-racking at first, but it boosted my confidence.","exhilarating, nerve-racking, boost confidence"],
+ [5,"Have you ever felt embarrassed or helpless in a situation? What did you do?","Yes, I once forgot my lines during a presentation, so I took a deep breath, checked my cue card, and kept going.","embarrassed, helpless, take a deep breath"],
+ [5,"Have you ever joined an eco-tour or explored a national park? What did you see?","Yes, I joined an eco-tour to Cat Tien National Park, where I explored the rainforest and observed diverse flora and fauna.","eco-tour, flora and fauna"],
+ [5,"What kind of outdoor or community experience would you like to try in the future?","I would love to participate in a tree-planting campaign or a summer volunteer camp to help local communities.","community service, volunteer camp"],
+ [5,"Have you ever travelled without your parents, such as on a school field trip? How did you feel?","Yes, I went on a two-day field trip to Da Lat with my classmates, and I felt both independent and thrilled.","independent, thrilled, field trip"],
+ [5,"What was the most pleasant or unpleasant experience you had during your last summer holiday?","The most pleasant experience was learning how to swim properly, while the unpleasant part was getting sunburnt on the first day.","pleasant, unpleasant, sunburnt"],
+ [5,"Have you ever failed at something first and succeeded later? What did you learn?","Yes, I failed my first coding project, but after practising every weekend, I finally won a prize, which taught me perseverance.","perseverance, learn from mistakes"],
+ [5,"Do you think teenagers learn more from classroom lessons or hands-on experiences? Why?","I think hands-on experiences are more effective because they allow students to apply knowledge to real-life situations.","hands-on experiences, real-life situations"],
+ [5,"What is one thing you have never done, but really want to experience before finishing secondary school?","I have never performed in a school musical play, so I hope to audition for one before graduating from Grade 9.","Present Perfect with “never”"],
+ [6,"How did Vietnamese children entertain themselves in the past compared to today?","In the past, children played folk games like hide-and-seek outdoors, whereas today they spend more time on smartphones and video games.","folk games, whereas, digital devices"],
+ [6,"How has transportation in Vietnam changed over the past few decades?","Decades ago, people mostly rode bicycles or walked, while today motorbikes, cars, and modern metro lines are everywhere.","bicycles, metro lines, infrastructure"],
+ [6,"How have schools and learning tools in Vietnam changed since your parents' generation?","Unlike my parents' generation who relied on chalkboards and paper books, students today use smart boards, laptops, and online platforms.","smart boards, online platforms"],
+ [6,"What are the main differences between extended families in the past and nuclear families today?","In the past, three or four generations lived together in extended families, whereas most modern Vietnamese families are nuclear families.","extended family, nuclear family"],
+ [6,"Do people today have more freedom to choose their careers and lifestyles than in the past?","Yes, young people today have far more freedom to pursue their passions and choose diverse careers compared to the past.","freedom of choice, pursue passions"],
+ [6,"How have eating habits among Vietnamese teenagers changed in recent years?","Nowadays, many teenagers enjoy fast food, bubble tea, and international cuisines, while in the past people mainly ate home-cooked meals.","home-cooked meals, fast food"],
+ [6,"What traditional values from the past do you think modern Vietnamese families must preserve?","Modern families must preserve respect for the elderly, strong family bonds, and hospitality toward guests.","family bonds, hospitality, respect for the elderly"],
+ [6,"Has modern technology brought family members closer together or pushed them apart?","It depends: video calls help distant relatives stay connected, yet excessive screen time at home can reduce face-to-face conversations.","face-to-face communication, screen time"],
+ [6,"How has clothing and fashion in Vietnam changed from the 1980s to the present?","In the 1980s, people wore simple, practical clothes in plain colours, whereas today fashion is trendy, diverse, and influenced by global styles.","trendy, practical, global styles"],
+ [6,"Which lifestyle do you prefer: life in the past or modern life today? Why?","I prefer modern life because of better healthcare, education, and convenience, though I still admire the peaceful pace of the past.","healthcare, convenience, peaceful pace"]
+];
+const P2 = [
+ [5,"Describe a Memorable Experience in Your Life",
+  ["What the experience was and when it happened","Who you were with and what happened","How you felt (exhilarating, embarrassing, unforgettable)","What lesson or skill you gained"],
+  "One unforgettable experience I have had was _. It happened _ when I was with _. During that time, we _ and I felt _. This experience taught me how to _.",
+  ["Do you think teenagers learn more from positive experiences or from mistakes? Why?","What new experience would you like to try before finishing secondary school?"]],
+ [5,"Talk About an Adventure or Eco-Tour Experience",
+  ["Where you went (or would like to go) for an eco-tour","Activities you experienced (exploring caves, observing flora & fauna, team games)","Challenges you faced","Why hands-on nature trips are valuable"],
+  "I have had a wonderful outdoor experience at _. We had the chance to _ and explore _. At first it was a bit challenging because _, but later it was exhilarating. I believe eco-tours help students _.",
+  ["Why do some students spend too much time indoors instead of exploring nature?","How can schools organize more meaningful experiential learning trips?"]],
+ [5,"An Embarrassing or Challenging Situation You Overcame",
+  ["When and where the situation happened","Why you felt embarrassed, nervous, or helpless","How you solved the problem","How that moment changed your mindset"],
+  "A challenging moment I will never forget happened when I was _. At that moment, I felt completely _ because _. Fortunately, I decided to _, which helped me overcome it. Looking back, I realize _.",
+  ["Why is it important not to give up when facing an embarrassing mistake in front of others?","Who usually gives you the best advice when you face difficulties?"]],
+ [5,"A Meaningful Volunteer or Community Experience",
+  ["What community/volunteer activity you joined (cleaning beaches, charity fair, tutoring younger kids)","Who organized it and what your role was","Reactions of the people you helped","Why every teenager should do community service"],
+  "Last year, I participated in a meaningful community project called _. Together with _, I helped _. Seeing the smiles of _ made me feel proud and grateful. I think volunteering is essential because _.",
+  ["Should community service be a mandatory requirement for secondary school students?","What local issue in your town needs more youth volunteers?"]],
+ [5,"Learning a New Skill Outside the Classroom",
+  ["What skill you learned (swimming, playing an instrument, cooking, public speaking)","Why you decided to learn it","Difficulties during practice","How proud you felt when you succeeded"],
+  "One of the best experiences I have had is learning how to _. I started learning it because _. At the beginning, I struggled with _, but after weeks of practice, I finally succeeded. Now, this skill helps me _.",
+  ["What practical life skill do you think every 15-year-old should master?","Is it better to learn a new skill alone online or in a group class?"]],
+ [6,"Compare Vietnamese Family Life: Then and Now",
+  ["Family structure (extended vs. nuclear families)","Daily habits, meals, and communication","Role of technology at home","Which lifestyle you think is better and why"],
+  "Vietnamese family life has changed significantly over the past decades. In the past, people lived in extended families and _. Nowadays, most families are nuclear and rely heavily on _. Although modern life is more convenient, I think _.",
+  ["What traditional family values from the past should modern Vietnamese families preserve?","How can busy parents and teenagers spend more quality time together?"]],
+ [6,"Changes in Education & Teen Lifestyle in Vietnam",
+  ["How students studied and travelled to school in the past","How modern technology has transformed learning","Changes in teen entertainment and free-time habits","Benefits and drawbacks of these changes"],
+  "Education and teen lifestyle in Vietnam have changed dramatically. In the past, students used to _ and _. Today, teenagers depend on _ for both studying and entertainment. While these changes bring _, they also cause _.",
+  ["Do you think teenagers today are under more academic pressure than teenagers 30 years ago? Explain.","If you could travel back in time to experience Vietnam in the 1980s, what would you be most curious about?"]],
+ [6,"Transportation and Urban Landscape: Past vs. Present",
+  ["Vehicles and roads in Vietnam 30–40 years ago","Modern transport options today (motorbikes, cars, highways, metro systems)","Changes in housing and city skylines","Environmental and traffic challenges today"],
+  "Transportation and cities in Vietnam look completely different today compared to the past. Decades ago, people mainly travelled by _ on quiet roads, whereas now _. Even though modern transport saves time, we also face problems like _.",
+  ["How can we encourage more people in Vietnamese cities to use public transport or electric vehicles?","Do you think rural areas in Vietnam have changed as fast as big cities?"]],
+ [6,"Traditional Folk Games vs. Modern Digital Entertainment",
+  ["Popular folk games in the past (bamboo dancing, tug of war, marbles, kite flying)","Modern leisure activities (gaming, social media, streaming)","Impact on physical health and friendship","How to balance both worlds"],
+  "The way young people spend their free time has shifted from outdoor play to digital screens. In the past, children enjoyed playing _ with neighbours, which kept them active. Today, most teens prefer _. To stay healthy, I believe we should _.",
+  ["Why are traditional folk games gradually disappearing in urban areas?","Should schools organize folk game festivals during break time or school events?"]],
+ [6,"Freedom of Choice: Career and Personal Decisions Then and Now",
+  ["How young people chose jobs or marriage partners in the past (often decided by parents/tradition)","How teenagers and young adults make decisions today","Access to global information and higher education","Responsibilities that come with freedom"],
+  "Compared to our grandparents' generation, young people in Vietnam today enjoy much greater freedom of choice. In the past, parents often decided _, whereas today teenagers are encouraged to _. Having more choices is wonderful, provided that we _.",
+  ["When choosing a future career, should students follow their passion or listen to their parents' advice?","What is one positive aspect of life in the past that you wish still existed today?"]]
+];
+
+/* Model talks (45–90 s) and extension answers, one entry per Part 2 topic */
+const TALK = [
+ "One unforgettable experience I have had was our class camping trip to Ba Vi National Park. It happened last spring when I was with my classmates and two teachers. During that time, we set up tents, cooked dinner over a campfire and sang songs under the stars. On the second morning, we got lost on a forest trail for almost an hour, which was a bit scary. However, we worked together, read the map carefully and finally found the way back. I felt exhilarated and proud of our team. This experience taught me how to stay calm and cooperate with others when things go wrong. It is definitely the most memorable trip I have ever had.",
+ "I have had a wonderful outdoor experience at Cuc Phuong National Park in Ninh Binh. We had the chance to join an eco-tour with a local guide and explore an ancient forest and a dark cave. We observed many kinds of flora and fauna, such as thousand-year-old trees, colourful butterflies and rescued primates. We also played team games by the river. At first it was a bit challenging because the trails were muddy and the weather was hot, but later it was exhilarating, especially when we reached the top of the hill. I believe eco-tours help students learn about nature in a hands-on way and understand why we must protect the environment.",
+ "A challenging moment I will never forget happened when I was in Grade 8 and had to give an English presentation in front of the whole school. At that moment, I felt completely embarrassed and helpless because I forgot my lines and my mind went blank. Everyone was looking at me and I could hear some students laughing. Fortunately, I decided to take a deep breath, look at my cue card and start the sentence again slowly, which helped me overcome it. In the end, I finished the presentation and my teacher praised me for not giving up. Looking back, I realize that making mistakes is normal, and staying calm is more important than being perfect.",
+ "Last year, I participated in a meaningful community project called 'Green Sunday'. Together with my classmates and the Youth Union of our school, I helped clean up the beach near my town and collect plastic waste. My role was to sort the rubbish into recyclable and non-recyclable bags. We collected more than fifty bags in one morning. Local fishermen and shop owners thanked us, and some even brought us cold water. Seeing the smiles of the local people made me feel proud and grateful. I think volunteering is essential because it teaches teenagers responsibility, teamwork and how to care for their community. Every teenager should try community service at least once.",
+ "One of the best experiences I have had is learning how to swim. I started learning it because I wanted to stay safe near water and join my friends at the pool in summer. At the beginning, I struggled with breathing, and I was afraid of putting my face in the water. I swallowed a lot of water and sometimes felt like giving up. But after weeks of practice with my coach, I finally succeeded and swam 50 metres without stopping. I felt really proud of myself. Now, this skill helps me keep fit, stay safe and enjoy trips to the beach with my family.",
+ "Vietnamese family life has changed significantly over the past decades. In the past, people lived in extended families and three generations shared one house, ate meals together and talked face to face every evening. Grandparents looked after the children and taught them traditional values. Nowadays, most families are nuclear and rely heavily on technology. Parents are busy at work, children have extra classes, and many family members use their phones even during meals. However, video calls help us keep in touch with relatives who live far away. Although modern life is more convenient, I think the past lifestyle was better for family bonds, so we should spend more quality time together without screens.",
+ "Education and teen lifestyle in Vietnam have changed dramatically. In the past, students used to walk or cycle to school and study with chalkboards and paper books. In their free time, they played folk games with friends in the neighbourhood. Today, teenagers depend on smartphones, laptops and the internet for both studying and entertainment. We can search for information in seconds, join online classes and learn with smart boards. While these changes bring convenience and access to global knowledge, they also cause problems such as eye strain, less physical activity and too much screen time. I think we should use technology wisely and still spend time outdoors.",
+ "Transportation and cities in Vietnam look completely different today compared to the past. Decades ago, people mainly travelled by bicycle or on foot on quiet roads, whereas now motorbikes and cars fill the streets, and we have highways, flyovers and even metro lines in Hanoi and Ho Chi Minh City. In the past, cities had low houses and few tall buildings, but today the skylines are full of modern apartment blocks and shopping centres. Even though modern transport saves time, we also face problems like traffic jams, air pollution and noise. I think the government should invest more in public transport so that our cities become cleaner and less crowded.",
+ "The way young people spend their free time has shifted from outdoor play to digital screens. In the past, children enjoyed playing folk games like bamboo dancing, tug of war, marbles and kite flying with neighbours, which kept them active and helped them make close friends. Today, most teens prefer playing video games, scrolling social media and watching streaming videos. These activities are fun, but they can make us less active and more isolated. Some teenagers even have eye problems or poor sleep because of too much screen time. To stay healthy, I believe we should limit screen time and spend at least one hour a day playing sports or traditional games outdoors.",
+ "Compared to our grandparents' generation, young people in Vietnam today enjoy much greater freedom of choice. In the past, parents often decided their children's jobs and even their marriage partners, and young people usually followed family traditions, whereas today teenagers are encouraged to follow their passions and choose their own careers. Thanks to the internet, we have access to global information and many chances for higher education, even studying abroad. We can choose from many new jobs, such as programmer, designer or content creator. Having more choices is wonderful, provided that we make decisions responsibly, listen to good advice and work hard to reach our goals."
+];
+const EXTA = [
+ ["I think teenagers learn more from mistakes, because when we fail, we remember the lesson for a long time and try harder next time. However, positive experiences also give us confidence, so both are useful.",
+  "I would like to try volunteering at a summer camp, because I have never done it and I want to help others while learning new skills."],
+ ["Many students spend too much time indoors because they are busy with homework and extra classes, and they find phones and games more convenient than going outside.",
+  "Schools can plan trips that connect to lessons, such as visiting farms, national parks or museums, and give students real tasks like collecting data or interviewing local people."],
+ ["It is important not to give up because everyone makes mistakes. If we keep going, we show courage and people respect us more. Giving up only makes us feel worse.",
+  "My mother usually gives me the best advice, because she knows me well, listens patiently and always tells me the truth."],
+ ["I think it should be encouraged but not completely mandatory. A small number of required hours is good, but students should be free to choose activities they care about, so they do them with real interest.",
+  "In my town, rubbish and plastic waste in the streets and parks need more youth volunteers. Young people could organize clean-up days and teach others how to recycle."],
+ ["I think every 15-year-old should master basic cooking, because it helps us eat healthily and take care of ourselves and our family.",
+  "I think a group class is better, because a teacher can correct our mistakes and friends can motivate us. However, online learning is cheaper and more flexible, so it suits busy students."],
+ ["Modern families should preserve respect for the elderly, eating meals together and hospitality toward guests, because these values keep the family close.",
+  "They can have dinner together without phones, cook or do exercise together at weekends, and go on short family trips during the holidays."],
+ ["Yes, I think teenagers today are under more pressure, because there are more exams, extra classes and high expectations to enter good high schools and universities. Social media also makes us compare ourselves with others.",
+  "I would be most curious about daily life without smartphones: how people communicated, what they ate, and how students studied and had fun."],
+ ["We can make buses and metro lines cheaper, cleaner and more frequent, build more charging stations for electric vehicles, and raise parking fees in city centres.",
+  "No, I don't think so. Rural areas have changed with better roads, electricity and the internet, but big cities have developed much faster with modern buildings, metro lines and services."],
+ ["They are disappearing because cities have less open space, children are busy studying, and digital games are more attractive and easier to access.",
+  "Yes, I think they should, because folk game festivals help students exercise, make friends and learn about Vietnamese culture in a fun way."],
+ ["I think students should follow their passion but also listen to their parents' advice, because parents have more experience and can help us choose a realistic path. The best choice combines both.",
+  "I wish the close neighbourhood spirit still existed today, when people knew and helped each other and children played together outside every afternoon."]
+];
+
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const frame = s => esc(s).replace(/_/g,'<span class="blank"></span>');
+const sum = (closed, open) => `<summary><span class="lbl-closed">${closed}</span><span class="lbl-open">${open}</span></summary>`;
+const col = u => u===5 ? "var(--u5)" : "var(--u6)";
+
+P1.forEach(([u,q,a,k],i)=>{
+  const el=document.createElement("article");
+  el.className="card p1card"; el.dataset.unit=u; el.dataset.idx=i; el.style.setProperty("--c",col(u));
+  el.innerHTML=`<div class="q"><div class="num">${i+1}</div><p class="qtext">${esc(q)}</p></div>
+  <details>${sum("Show answer","Hide answer")}<div class="ans"><p>${esc(a)}</p><p class="key"><b>Key</b>${esc(k)}</p></div></details>`;
+  document.getElementById(u===5?"list-u5":"list-u6").append(el);
+});
+P2.forEach(([u,t,cues,fr,ext],i)=>{
+  const el=document.createElement("article");
+  el.className="card"; el.style.setProperty("--c",col(u));
+  el.innerHTML=`<div class="q"><div class="num">T${i+1}</div><div style="min-width:0"><p class="qtext">${esc(t)}</p><div class="topic-unit">45–90 second talk</div></div></div>
+  <div class="tags">
+    <details>${sum("Show bullet cues","Hide bullet cues")}<div class="ans"><ul>${cues.map(c=>`<li>${esc(c)}</li>`).join("")}</ul></div></details>
+    <details>${sum("Show sentence frame","Hide sentence frame")}<div class="ans"><p>${frame(fr)}</p></div></details>
+  </div>
+  <details>${sum("Show model answer","Hide model answer")}<div class="ans"><p>${esc(TALK[i])}</p></div></details>
+  <div class="ext"><h4>Extension questions</h4><ol>${ext.map((e,j)=>`<li><p class="extq">${esc(e)}</p><details>${sum("Show answer","Hide answer")}<div class="ans"><p>${esc(EXTA[i][j])}</p></div></details></li>`).join("")}</ol></div>`;
+  document.getElementById(u===5?"list-t5":"list-t6").append(el);
+});
+
+/* filters */
+const p1=document.getElementById("p1"), p2=document.getElementById("p2");
+const fbtns=[...document.querySelectorAll(".seg button")];
+function setFilter(f){
+  fbtns.forEach(b=>b.setAttribute("aria-pressed", b.dataset.f===f));
+  p1.hidden = f==="p2"; p2.hidden = f==="p1";
+}
+fbtns.forEach(b=>b.addEventListener("click",()=>{clearPick();setFilter(b.dataset.f)}));
+
+/* open / close */
+const visibleDetails=()=>[...document.querySelectorAll("details")].filter(d=>!d.closest("[hidden]"));
+document.getElementById("openall").onclick=()=>visibleDetails().forEach(d=>d.open=true);
+document.getElementById("closeall").onclick=()=>document.querySelectorAll("details").forEach(d=>d.open=false);
+
+/* random 4: 2 per unit, like the real exam */
+const pickBtn=document.getElementById("pick"), info=document.getElementById("pickinfo");
+function clearPick(){
+  document.querySelectorAll(".p1card").forEach(c=>{c.hidden=false;c.classList.remove("picked")});
+  document.querySelectorAll("#p1 h3.unit").forEach(h=>h.hidden=false);
+  info.hidden=true; pickBtn.setAttribute("aria-pressed","false");
+}
+function two(u){const c=[...document.querySelectorAll(`.p1card[data-unit="${u}"]`)];c.sort(()=>Math.random()-.5);return c.slice(0,2)}
+pickBtn.onclick=()=>{
+  clearPick(); setFilter("p1");
+  const chosen=[...two(5),...two(6)];
+  document.querySelectorAll(".p1card").forEach(c=>{c.hidden=!chosen.includes(c); c.querySelector("details").open=false});
+  chosen.forEach(c=>c.classList.add("picked"));
+  info.textContent=`Exam practice: questions ${chosen.map(c=>+c.dataset.idx+1).join(", ")} (2 from Unit 5, 2 from Unit 6). Tap "Pick 4 random" again for a new set, or "All" to see every question.`;
+  info.hidden=false; pickBtn.setAttribute("aria-pressed","true");
+  window.scrollTo({top:0});
+};
+
+/* text size */
+let scale=1;
+try{scale=parseFloat(localStorage.getItem("g9scale"))||1}catch(e){}
+const apply=()=>{document.documentElement.style.setProperty("--scale",scale);try{localStorage.setItem("g9scale",scale)}catch(e){}};
+apply();
+document.getElementById("bigger").onclick=()=>{scale=Math.min(1.8,+(scale+.1).toFixed(2));apply()};
+document.getElementById("smaller").onclick=()=>{scale=Math.max(.8,+(scale-.1).toFixed(2));apply()};
+</script>
