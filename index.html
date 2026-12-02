@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>body{margin:0}[hidden]{display:none!important}</style>
-<title>Grade 6, 9, 10 &amp; 11 Speaking Review</title>
+<title>Grade 6, 8, 9, 10 &amp; 11 Speaking Review</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -106,6 +106,7 @@ summary:hover{border-color:var(--accent)}
 <div class="bar"><div class="wrap">
   <div class="seg grade" role="group" aria-label="Grade">
     <button id="g-9" data-g="9" aria-pressed="true">Grade 9</button>
+    <button id="g-8" data-g="8" aria-pressed="false">Grade 8</button>
     <button id="g-6" data-g="6" aria-pressed="false">Grade 6</button>
     <button id="g-10" data-g="10" aria-pressed="false">Grade 10–11</button>
   </div>
@@ -374,6 +375,106 @@ const G10EXTA = [
   "I would like to see a robot that can do all the housework, so people have more free time to relax and study."]
 ];
 
+/* ---------- GRADE 8 ---------- */
+const G8P1 = [
+ [4,"How many ethnic groups are there in Vietnam? Which group has the largest population?","There are 54 ethnic groups in Vietnam, and the Kinh group accounts for the largest population (about 85%).","54 ethnic groups, Kinh majority"],
+ [4,"Where do ethnic minority groups mainly live, and what kind of houses do they live in?","They mainly live in mountainous regions in the north and Central Highlands, often in wooden stilt houses.","mountainous regions, stilt houses"],
+ [4,"Why do many ethnic minority people build stilt houses?","They build stilt houses on wooden posts to protect themselves from wild animals, dampness, and floods.","wooden posts, protect from floods/animals"],
+ [4,"What is a communal house (Rong house) used for in the Central Highlands?","A Rong house is the heart of the village, used for community meetings, festivals, and welcoming honoured guests.","communal house, Rong house, Central Highlands"],
+ [4,"What traditional foods or crafts are ethnic minority people famous for?","They are famous for five-colour sticky rice, bamboo-tube rice, and hand-woven brocade clothing.","five-colour sticky rice, brocade, weaving"],
+ [4,"What are terraced fields, and where can we see them in Vietnam?","Terraced fields are step-like farms carved into mountain slopes for growing rice, commonly seen in Sa Pa and Mu Cang Chai.","terraced fields, mountain slopes"],
+ [4,"What musical instruments are popular among ethnic groups in Vietnam?","Popular traditional instruments include gongs in the Central Highlands, bamboo flutes, and the Dan Tinh lute.","gongs, bamboo flute, Dan Tinh"],
+ [4,"How do ethnic minority people earn a living in mountainous areas?","They mostly earn a living by farming on terraced fields, raising livestock, weaving cloth, and doing community tourism.","raise livestock, weave cloth, farming"],
+ [4,"Have you ever visited an ethnic minority village? Which group would you like to learn more about?","I would love to visit Sa Pa to learn more about the Hmong and Red Dao people and admire their colourful costumes.","Hmong, Tay, Thai, Khmer, Ede"],
+ [4,"Why is it important to preserve the culture and languages of ethnic minorities?","Preserving their culture keeps Vietnam's cultural diversity alive and passes valuable traditions to future generations.","cultural diversity, preserve traditions"],
+ [5,"What are some common table manners in Vietnamese families?","In Vietnam, we wait for the elderly to start eating first, invite everyone before meals, and avoid sticking chopsticks upright in rice.","table manners, wait for the elderly, chopsticks"],
+ [5,"Should visitors take off their shoes before entering a Vietnamese home? Why?","Yes, taking off shoes is a common custom to keep the house clean and show respect to the host family.","take off shoes, show respect"],
+ [5,"What do Vietnamese people traditionally do to prepare for Tet holiday?","Before Tet, families clean and decorate their houses with peach or apricot blossoms, cook Chung cakes, and buy new clothes.","Tet holiday, Chung cakes, blossoms"],
+ [5,"What is the meaning of giving lucky money (li xi) to children at Tet?","Giving lucky money in red envelopes symbolizes good luck, health, and success in studying for the new year.","lucky money, symbolize good luck"],
+ [5,"Why do Vietnamese families have the tradition of worshiping ancestors?","Worshiping ancestors shows gratitude, respect, and remembrance toward grandparents and parents who passed away.","worship ancestors, gratitude, Zero article"],
+ [5,"What traditional festivals do people celebrate in your hometown?","People in my hometown celebrate Tet, the Mid-Autumn Festival, Hung Kings' Temple Festival, and local pagoda festivals.","Mid-Autumn Festival, pagoda festivals"],
+ [5,"What activities do children enjoy during the Mid-Autumn Festival?","Children enjoy carrying star-shaped lanterns, watching lion dances, and eating mooncakes under the full moon.","lanterns, lion dances, mooncakes"],
+ [5,"What is a wedding or housewarming custom in Vietnam that you know?","At a Vietnamese housewarming party, guests often bring practical gifts or flowers and wish the family prosperity and happiness.","housewarming, prosperity"],
+ [5,"Is there a family tradition that your family always maintains?","Yes, my family always has a reunion dinner together every Sunday evening to share stories about our week.","family reunion, maintain a tradition"],
+ [5,"What advice about Vietnamese customs would you give to a foreign tourist?","I would advise them to dress modestly when visiting pagodas and temples, and use both hands when giving or receiving things.","dress modestly, use both hands"]
+];
+const G8P2 = [
+ [4,"Talk About an Ethnic Minority Group in Vietnam",
+  ["Name of the ethnic group (e.g., Tay, Thai, Hmong, Khmer, Ede, Bahnar)","Where they live and their traditional housing (stilt house, communal house)","Their traditional costumes, food, or musical instruments","What makes their culture unique"],
+  "One fascinating ethnic group in Vietnam is the _. They mainly live in _ and stay in traditional _. They are well-known for their colourful _ and special dishes like _. Their culture is unique because _.",
+  ["Why is it important to preserve the languages and traditions of ethnic minority groups?","What challenges do people in remote mountainous areas face today?"]],
+ [4,"Describe Life in a Mountainous Ethnic Village",
+  ["Scenery and farming activities (terraced fields, raising livestock, weaving)","Characteristics and benefits of wooden stilt houses","Community spirit, open-air markets, and hospitality of villagers","Whether you would like to visit such a village"],
+  "In a mountainous ethnic village, you can admire breathtaking _ and _. Villagers live in stilt houses to _. The local people are warm, hospitable, and often gather at _. I would love to visit because _.",
+  ["How has tourism affected the lives of ethnic minority communities in places like Sa Pa?","What can city students learn from visiting rural ethnic villages?"]],
+ [4,"Traditional Stilt Houses vs. Modern City Houses",
+  ["Materials used to build stilt houses (wood, bamboo, leaves) vs. modern houses (brick, concrete, glass)","Design features (raised on posts, open space underneath for livestock/tools)","How each type of house suits its environment and lifestyle","Which one you find more interesting and why"],
+  "Traditional stilt houses are very different from modern houses in the city. Stilt houses are made of _ and built on posts to _, while city houses are made of _. Although modern houses are more convenient, stilt houses are special because _.",
+  ["Why are fewer stilt houses being built in some ethnic villages today?","How can we protect traditional architecture while developing rural areas?"]],
+ [4,"A Famous Highland Market or Ethnic Festival",
+  ["Name of the market or festival (Bac Ha Love Market, Gong Festival, Ok Om Bok Festival)","Where and when it takes place","What people wear, buy, sell, or perform there","Why it attracts both locals and tourists"],
+  "One famous cultural event of ethnic minorities is _, which takes place in _. People dress in their finest _ and gather to _ and _. This event is meaningful because it _.",
+  ["Why are highland markets more than just places to buy and sell goods?","Have you ever tried any ethnic minority specialty food?"]],
+ [4,"How to Promote Cultural Understanding Among Vietnam's 54 Ethnic Groups",
+  ["Why learning about all 54 ethnic groups builds national unity","Activities schools can organize (cultural days, traditional costume shows, museum visits)","How social media and tourism can help share ethnic heritage","Your personal wish to explore another region of Vietnam"],
+  "Vietnam is home to 54 ethnic groups, each with its own rich heritage. At school, students can learn about them through _ and _. Sharing their music, crafts, and stories helps us _. Personally, I hope to visit _ one day.",
+  ["What is the difference between an ethnic majority and an ethnic minority?","Which ethnic minority craft or musical instrument do you find most impressive?"]],
+ [5,"Describe a Family Tradition or Vietnamese Custom",
+  ["What the custom or tradition is (worshiping ancestors, family reunion meals, Tet customs)","When it takes place and who participates","What preparations and activities family members do together","Why this tradition is meaningful to you"],
+  "An important tradition in my family is _. It takes place during _. All family members gather to _ and _. This tradition is deeply meaningful to me because it _.",
+  ["Have any traditional customs changed among young people today? Give an example.","What happens if younger generations forget their family traditions?"]],
+ [5,"Talk About a Traditional Festival or Celebration in Vietnam",
+  ["Name of the festival and when it happens (Tet, Mid-Autumn Festival, Hung Kings' Commemoration)","Traditional decorations and special festive foods","Activities people enjoy (lion dances, boat races, offering incense, visiting relatives)","How you feel when taking part in it"],
+  "One of the most popular festivals in Vietnam is _, which is celebrated in _. Families prepare special foods like _ and decorate their homes with _. During the festival, we enjoy _ and feel very _.",
+  ["Do you think modern festivals are losing their traditional values? Why or why not?","How can teenagers help keep local festivals and traditions alive?"]],
+ [5,"Vietnamese Table Manners and Dining Etiquette",
+  ["Before the meal (inviting elders and family members to eat)","During the meal (using chopsticks properly, sharing dishes, passing food politely)","Things people should NOT do at the dining table","Why good table manners reflect Vietnamese family values"],
+  "In Vietnam, good table manners are an essential part of family life. Before eating, we always _. During the meal, we should _ and avoid _. Following these customs shows _ toward our elders.",
+  ["How are Vietnamese table manners different from Western table manners?","Do young people still follow traditional table manners when eating out with friends?"]],
+ [5,"A Cultural Guide for Foreign Visitors to Vietnam",
+  ["Greetings and polite gestures (smiling, bowing slightly, using both hands)","Visiting a Vietnamese home (taking off shoes, bringing small gifts)","Visiting pagodas and temples (dressing modestly, speaking softly)","Why respecting local customs makes travel more enjoyable"],
+  "If a foreign friend visits Vietnam, there are a few important customs they should know. First, when entering a home, they should _. Second, when visiting pagodas, it is important to _. Respecting these traditions helps visitors _.",
+  ["What Vietnamese custom do foreign visitors usually find most surprising or interesting?","What gift would you recommend a foreign tourist bring to a Vietnamese family?"]],
+ [5,"Celebrating Tet: Traditional Values vs. Modern Changes",
+  ["Traditional Tet activities that remain unchanged (ancestral altar, Chung cake, lucky money)","New ways families celebrate Tet today (travelling, ordering food online, digital e-greetings)","Advantages and drawbacks of modern changes","Your favourite part of Tet holiday"],
+  "Tet is the biggest traditional festival in Vietnam, though the way we celebrate has changed slightly. While families still keep core traditions like _, many people nowadays also _. For me, the best part of Tet is _ because _.",
+  ["Should families spend Tet at home with relatives or go on holiday abroad? Why?","Why is red the lucky colour during Tet celebrations?"]]
+];
+const G8TALK = [
+ "One fascinating ethnic group in Vietnam is the Hmong. They mainly live in the high mountains of the north, in provinces like Ha Giang, Lao Cai and Yen Bai, and stay in traditional wooden houses built close to the ground or on the slopes. They are well-known for their colourful hand-made costumes, especially the women's pleated skirts with bright embroidery and indigo colours. They also have special dishes like thang co, a hot soup, and corn wine. Hmong people grow rice and corn on terraced fields and raise pigs, cows and horses. Their culture is unique because of the Hmong panpipe, called the khen, and their famous love market in Sa Pa, where young people sing and dance to find friends.",
+ "In a mountainous ethnic village, you can admire breathtaking terraced fields and green mountains covered in clouds. In the morning, villagers go out to work in the rice fields, raise buffaloes and pigs, and the women sit together weaving brocade. Villagers live in stilt houses to stay safe from floods and wild animals, and they keep their tools and animals underneath. The houses are made of wood and bamboo, so they are cool in summer. The local people are warm, hospitable, and often gather at the open-air market at the weekend to buy, sell and meet friends. They always welcome guests with food and rice wine. I would love to visit because I want to experience a peaceful life close to nature and learn about their culture.",
+ "Traditional stilt houses are very different from modern houses in the city. Stilt houses are made of wood, bamboo and leaves, and built on posts to protect people from floods, dampness and wild animals. The space underneath is used to keep livestock and farming tools. They usually have one big open room where the whole family lives together around a fire. City houses, on the other hand, are made of brick, concrete and glass. They are tall and narrow, with many floors and separate rooms, which suits busy city life and small pieces of land. Although modern houses are more convenient, with electricity, air conditioners and modern bathrooms, stilt houses are special because they are eco-friendly, fit perfectly with nature, and show the culture of the people who build them.",
+ "One famous cultural event of ethnic minorities is Bac Ha Market, which takes place in Lao Cai Province every Sunday morning. People from many ethnic groups, such as the Flower Hmong, Tay and Dao, walk from far villages to come here. People dress in their finest colourful costumes and gather to buy and sell goods, like buffaloes, horses, vegetables, brocade and handicrafts. They also eat thang co, drink corn wine and meet their friends and relatives. In the past, young people even came to find a boyfriend or girlfriend. This event is meaningful because it is not only a market but also a place to keep traditions alive and connect people. That is why it attracts both locals and tourists from all over the world.",
+ "Vietnam is home to 54 ethnic groups, each with its own rich heritage. Learning about all of them helps us understand that we are one big family, and it builds national unity. At school, students can learn about them through cultural days, traditional costume shows and visits to the Museum of Ethnology. Teachers can also invite artists to show us how to play gongs or weave brocade. Social media and tourism can help too: people can share videos of festivals, crafts and food, so more people know about and respect these cultures. Sharing their music, crafts, and stories helps us respect and protect our cultural diversity. Personally, I hope to visit the Central Highlands one day to listen to the gong music and stay in a Rong house.",
+ "An important tradition in my family is worshiping our ancestors. It takes place during Tet, on the anniversaries of our grandparents' deaths, and on the first and fifteenth days of every lunar month. All family members gather to clean the ancestral altar and prepare a big meal with dishes like sticky rice, boiled chicken and spring rolls. My mother arranges fruit and flowers on the altar, and my father lights incense and prays. Then we all bow to show respect, and after that we sit down and eat together. This tradition is deeply meaningful to me because it reminds me to be grateful to my ancestors, and it brings my whole family together.",
+ "One of the most popular festivals in Vietnam is Tet, which is celebrated in late January or February, at the start of the lunar new year. Before Tet, families clean their houses and go shopping at the flower market. Families prepare special foods like Chung cakes, boiled chicken, pickled onions and candied fruit, and decorate their homes with peach blossoms in the north or yellow apricot blossoms in the south. During the festival, we enjoy visiting relatives, offering incense at the pagoda, watching lion dances and fireworks, and receiving lucky money in red envelopes. Everyone wears new clothes and says good wishes to each other. I always feel very happy and warm because my whole family is together.",
+ "In Vietnam, good table manners are an essential part of family life. Before eating, we always wait for everyone to sit down and invite our grandparents, parents and the older people to eat first, by saying 'Moi ong ba an com'. During the meal, we should use chopsticks properly, share the dishes in the middle of the table, and use serving chopsticks or a spoon to pass food to others politely. Children often put food into their grandparents' bowls to show care. We should avoid sticking chopsticks upright in the rice bowl, because it looks like incense at a funeral. We also shouldn't talk with food in our mouths, play with our phones, or leave the table before the elders finish. Following these customs shows respect and love toward our elders.",
+ "If a foreign friend visits Vietnam, there are a few important customs they should know. When they meet people, they should smile, greet the older people first and bow their head slightly. They should use both hands when giving or receiving something, especially from an older person. First, when entering a home, they should take off their shoes and bring a small gift, such as fruit, cakes or flowers for the host family. Second, when visiting pagodas, it is important to dress modestly, cover their shoulders and knees, and speak softly. They shouldn't point at statues or touch people on the head. Respecting these traditions helps visitors make local friends, avoid embarrassing mistakes and enjoy their trip much more.",
+ "Tet is the biggest traditional festival in Vietnam, though the way we celebrate has changed slightly. While families still keep core traditions like decorating the ancestral altar, making Chung cakes and giving lucky money, many people nowadays also travel during the holiday, order Tet food online instead of cooking it, and send e-greetings or even digital lucky money through their phones. These changes have advantages: they save time and make Tet less tiring, especially for mothers. However, some people feel Tet is losing its warm atmosphere because families spend less time preparing together. For me, the best part of Tet is the reunion dinner on New Year's Eve because my whole family sits together, talks and laughs after a long, busy year."
+];
+const G8EXTA = [
+ ["It is important because a language and traditions carry the history and identity of a group. If they disappear, we lose part of Vietnam's culture forever, and young people won't know where they come from.",
+  "They often face poor roads, a lack of schools and hospitals, and difficult weather like floods and landslides. Many young people also move to cities to find jobs."],
+ ["Tourism has brought more jobs and income, for example homestays, selling handicrafts and working as tour guides. However, it has also caused pollution, crowded places and some loss of traditional lifestyles.",
+  "City students can learn to live simply, work hard and help each other. They can also learn about farming, handicrafts and how to respect different cultures."],
+ ["Many families now build concrete houses because they are stronger, easier to repair and look modern. Wood is also more expensive and harder to find than before.",
+  "The government can support families who keep stilt houses, use them as homestays for tourists, and build new houses that mix modern materials with traditional designs."],
+ ["They are also places where people meet friends, share news, show their costumes, sing and dance, so they help keep the community and traditions alive.",
+  "Yes, I have tried bamboo-tube rice and five-colour sticky rice when I visited the north. They were delicious, and the sticky rice was soft and fragrant."],
+ ["The ethnic majority is the group with the largest population; in Vietnam it is the Kinh, about 85 percent of people. The ethnic minorities are the other 53 groups, who have smaller populations.",
+  "I find the gongs of the Central Highlands most impressive, because they are used in important festivals and their sound is powerful. Gong culture is also recognized by UNESCO."],
+ ["Yes. For example, many young people now send New Year wishes by message instead of visiting relatives, and some families order Tet food online instead of cooking it together.",
+  "If younger generations forget their traditions, family members will become less close, and we will lose our cultural identity and the values our ancestors gave us."],
+ ["I don't think they are losing all their values, but some festivals have become more commercial, with more shopping and less meaning. Many families still keep the important customs.",
+  "Teenagers can join local festivals, learn traditional games and songs, help their families prepare, and share photos and videos about traditions on social media."],
+ ["In Vietnam, we share dishes in the middle of the table and invite elders to eat first, while in Western countries each person usually has their own plate. We use chopsticks and bowls, but Western people use a knife and fork.",
+  "Many young people still invite others before eating and share dishes, but they are more relaxed with friends. Some use their phones at the table, which is less polite."],
+ ["Many visitors are surprised that we take off our shoes before entering a home and that we eat with our families from shared dishes. They also find Tet and ancestor worship very interesting.",
+  "I would recommend a small gift like fruit, cakes, tea or a souvenir from their country. They should give it with both hands and avoid sharp things like knives."],
+ ["I think families should stay at home with relatives, because Tet is the time for family reunion and remembering our ancestors. However, a short trip after visiting relatives is also fine.",
+  "Red is the lucky colour because it symbolizes good luck, happiness and success. People also believe it keeps bad luck away, so we use red envelopes, red decorations and red clothes."]
+];
+
 const GRADES = {
  "9": {
   eyebrow:"Global Success 9 · B1 Level · End-of-Term 1",
@@ -395,7 +496,14 @@ const GRADES = {
   units:[[1,"Volunteering & Community"],[2,"Technology & Smart Devices"]],
   p1note:"<b>Task 1 (Personal &amp; Immediate Questions):</b> Answer in a COMPLETE SENTENCE and add a reason or an example. Short and clear is fine.",
   p2note:"<b>Task 2 (Individual Long Turn):</b> Take 1 minute to think using the bullet cues, then speak for 45–90 seconds. Use the sentence frame only if you get stuck, and practise the extension questions.",
-  P1:G10P1, P2:G10P2, TALK:G10TALK, EXTA:G10EXTA }
+  P1:G10P1, P2:G10P2, TALK:G10TALK, EXTA:G10EXTA },
+ "8": {
+  eyebrow:"Global Success 8 · A2+ / B1 Entry · End-of-Term 1",
+  title:"Grade 8 Speaking Practice & Review Bank",
+  units:[[4,"Unit 4: Ethnic Groups of Vietnam"],[5,"Unit 5: Our Customs and Traditions"]],
+  p1note:"<b>Exam strategy:</b> In the real test, the examiner asks 4 random questions (2 per unit). Always answer in a COMPLETE SENTENCE (Subject + Verb) with a reason or extra detail to secure the full 0.25 pt per question.",
+  p2note:"<b>How to practise Part 2:</b> Take 1 minute to brainstorm ideas using the Bullet Cues (do not write full sentences to memorise!). Speak naturally for 45–90 seconds. Use the Sentence Frame only if you get stuck (capped at 0.75 pt in the exam). Practise answering the 2 Extension Questions spontaneously to earn the full 1.0 pt.",
+  P1:G8P1, P2:G8P2, TALK:G8TALK, EXTA:G8EXTA }
 };
 
 const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
@@ -447,7 +555,7 @@ function render(g){
 /* grade switch, remembered in the link (#grade6 / #grade9 / #grade10) */
 const gbtns=[...document.querySelectorAll(".seg.grade button")];
 gbtns.forEach(b=>b.addEventListener("click",()=>{ location.hash="grade"+b.dataset.g; }));
-function fromHash(){ const m=location.hash.match(/^#grade(6|9|10)$/); render(m?m[1]:"9"); window.scrollTo({top:0}); }
+function fromHash(){ const m=location.hash.match(/^#grade(6|8|9|10)$/); render(m?m[1]:"9"); window.scrollTo({top:0}); }
 window.addEventListener("hashchange", fromHash);
 
 /* part filter */
